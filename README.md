@@ -12,5 +12,5 @@ Project for Distributed Computation subject
 
   - Implementar ligação a múltiplos nós;
   - Alterar a UI;
-  - Mudar o nome da moeda;
+  - Mudar o nome da aplicação;
   - QR Code nos bilhetes.
