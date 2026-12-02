@@ -7,3 +7,10 @@ Project for Distributed Computation subject
   - Utilizadores podem revender para outros utilizadores, mas com um limite imposto pela blockchain (no maximo a +10% do preço, por exemplo);
   - Registo de utilizadores e de organizadores, com um atributo que as distingue;
   - Duas GUI diferentes dependendo do tipo do utilizador.
+
+## TO-DO List:
+
+  - Implementar ligação a múltiplos nós;
+  - Alterar a UI;
+  - Mudar o nome da moeda;
+  - QR Code nos bilhetes.
