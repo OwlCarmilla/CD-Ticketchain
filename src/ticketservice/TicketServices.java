@@ -15,7 +15,9 @@ public class TicketServices {
      * @throws TicketException se o registo não cumprir uma regra (nada é minerado)
      */
     public static void submit(BlockChain bc, TicketRecord record) throws Exception {
-        synchronized (bc) {
+        // o mesmo cadeado do BlockChain: entre a verificação e a mineração
+        // ninguém (outra janela ou o nó da rede) pode mudar a cadeia
+        synchronized (BlockChain.LOCK) {
             // lê a cadeia do ficheiro: outras janelas podem ter adicionado blocos
             bc.reload();
             // recalcula o estado a partir dos blocos e verifica as regras
