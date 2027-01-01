@@ -23,6 +23,7 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.security.PrivateKey;
 import java.util.ArrayList;
+import java.util.List;
 import templarcoin.Transaction;
 import utils.SecurityUtils;
 
@@ -90,11 +91,59 @@ public class BlockChain {
         String current = utils.SecurityUtils.getHash(prev + data + DIFICULTY + nonce);
         Block b = new Block(prev, data, nonce, DIFICULTY, current);
         chain.add(b);
-        //save data
+        save();
+    }
+
+    private void save() {
         try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(FILENAME))) {
             out.writeObject(chain);
         } catch (Exception e) {
         }
+    }
+
+    //::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    //:::::::::::::     REDE     :::::::::::::::::::
+
+    /**
+     * Acrescenta um bloco minerado noutro nó, se for válido e encaixar no fim
+     * da cadeia.
+     *
+     * @throws InvalidBlockException se o bloco não for válido ou não encaixar
+     * (nesse caso o nó deve pedir a cadeia inteira ao outro nó: pode haver um fork)
+     */
+    public synchronized void addBlock(Block block) throws InvalidBlockException {
+        reload();
+        ChainValidator.checkBlock(block, chain);
+        chain.add(block);
+        save();
+    }
+
+    /**
+     * Troca a cadeia local pela de outro nó, se essa for válida e "melhor":
+     * - ganha a cadeia mais longa;
+     * - com o mesmo tamanho, ganha a que tem o último hash menor (assim os dois
+     *   nós escolhem sempre a mesma, por exemplo dois génese diferentes).
+     *
+     * Serve para um nó novo entrar na rede (fica com a cadeia do outro em vez
+     * do seu génese) e para resolver forks.
+     *
+     * @return true se a cadeia local foi substituída
+     */
+    public synchronized boolean replaceChain(List<Block> other) {
+        reload();
+        if (!ChainValidator.isValidChain(other) || !isBetter(other, chain)) {
+            return false;
+        }
+        chain = new ArrayList<>(other);
+        save();
+        return true;
+    }
+
+    private static boolean isBetter(List<Block> other, List<Block> current) {
+        if (other.size() != current.size()) {
+            return other.size() > current.size();
+        }
+        return other.getLast().getCurrentHash().compareTo(current.getLast().getCurrentHash()) < 0;
     }
 
     public Block getLastBlock() {
