@@ -26,6 +26,8 @@ public class TemplarLogin extends javax.swing.JFrame {
     public TemplarLogin() {
         initComponents();
         updateUI();
+        // separador "Rede": iniciar o nó deste PC e ligar a outros nós
+        jTabbedPane1.addTab("Rede", new network.ui.NetworkPanel());
     }
 
     public void updateUI() {

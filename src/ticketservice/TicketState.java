@@ -90,8 +90,16 @@ public class TicketState {
      * como estão; os registos de bilhetes só são aplicados se cumprirem as regras.
      */
     public static TicketState of(BlockChain bc) {
+        return of(bc.getChain());
+    }
+
+    /**
+     * O mesmo, a partir de uma lista de blocos qualquer (por exemplo, a cadeia
+     * recebida de outro nó da rede).
+     */
+    public static TicketState of(List<Block> blocks) {
         TicketState s = new TicketState();
-        for (Block b : bc.getChain()) {
+        for (Block b : blocks) {
             Object data;
             try {
                 // o conteúdo do bloco é um objeto convertido em texto (Base64)

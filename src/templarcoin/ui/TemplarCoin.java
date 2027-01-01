@@ -61,6 +61,18 @@ public class TemplarCoin extends javax.swing.JFrame {
                     tickets.refresh();
                 }
             });
+            // atualiza a janela quando a cadeia muda (por exemplo, um bloco vindo de outro PC)
+            Runnable onChainChanged = () -> {
+                updateGui();
+                tickets.refresh();
+            };
+            BlockChain.addChangeListener(onChainChanged);
+            addWindowListener(new java.awt.event.WindowAdapter() {
+                @Override
+                public void windowClosed(java.awt.event.WindowEvent e) {
+                    BlockChain.removeChangeListener(onChainChanged);
+                }
+            });
             updateGui();
         } catch (Exception ex) {
             System.getLogger(TemplarCoin.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
